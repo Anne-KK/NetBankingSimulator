@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetBanking Simulator</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">The German Bank</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarTogglerDemo02">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Terms and conditions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Our offerings</a></li>
+                </ul>
+
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#">Register for online banking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN SECTION -->
+    <div class="container mt-3">
+        <div class="row">
+
+            <!-- LEFT SIDEBAR -->
+            <div class="col-4">
+                <div class="list-group" id="list-tab" role="tablist">
+                    <a class="list-group-item list-group-item-action list-group-item-secondary active"
+                       id="account-summary-list" data-bs-toggle="list" href="#account-summary" role="tab">
+                        Account Summary
+                    </a>
+                    <a class="list-group-item list-group-item-action list-group-item-secondary"
+                       id="transfer-in-list" data-bs-toggle="list" href="#transfer-in" role="tab">
+                        Transfer In
+                    </a>
+                    <a class="list-group-item list-group-item-action list-group-item-secondary"
+                       id="transfer-out-list" data-bs-toggle="list" href="#transfer-out" role="tab">
+                        Transfer Out
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT CONTENT -->
+            <div class="col-8">
+                <div class="tab-content" id="nav-tabContent">
+
+                    <!-- ACCOUNT SUMMARY -->
+                    <div class="tab-pane fade show active" id="account-summary" role="tabpanel">
+                        <div class="card mb-3" style="max-width: 540px;">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="https://reqres.in/img/faces/2-image.jpg"
+                                         class="img-fluid rounded-start w-100"
+                                         alt="Profile Picture" style="height: 100%">
+                                </div>
+
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <p class="card-text mb-0">
+                                            <small class="text-body-secondary">Account details</small>
+                                        </p>
+
+                                        <p class="card-text">
+                                            Account Number:
+                                            <span id="account-no-text">********370</span>
+                                            <i class="fa-solid fa-eye-slash" id="see-account-number"
+                                               onclick="toggleAccountNo()"></i>
+                                            <br>
+                                            Account Holder Name: Anne
+                                        </p>
+
+                                        <p class="card-text mb-0">
+                                            <small class="text-body-secondary">Account balance</small>
+                                        </p>
+                                        <p class="card-text fs-1" id="account-balance"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STATEMENT ACCORDION -->
+                        <div class="accordion" id="accordionExample">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseOne">
+                                        Account Statement
+                                    </button>
+                                </h2>
+
+                                <div id="collapseOne" class="accordion-collapse collapse show p-2"
+                                     data-bs-parent="#accordionExample">
+                                    <div class="list-group" id="transaction-list">
+                                      
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TRANSFER OUT -->
+                    <div class="tab-pane fade" id="transfer-out" role="tabpanel">
+                        <h2 class="display-4">Transfer Out</h2>
+
+                        <form id="send-money-form">
+
+                            <div class="mb-3">
+                                <label class="form-label">Select transfer type</label>
+                                <select class="form-select" id="transfer-type">
+                                    <option value="Wire">Wire</option>
+                                    <option value="Ach">ACH</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Beneficiary Name</label>
+                                <input type="text" class="form-control" placeholder="Beneficiary name" id="beneficiary-name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="beneficiary-account" class="form-label">Beneficiary Account Number</label>
+                                <input type="text" class="form-control" placeholder="Beneficiary account number" id="beneficiary-account">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="amount-to-transfer" class="form-label">Amount to transfer</label>
+                                <input type="number" class="form-control" placeholder="Amount to transfer" id="amount-to-transfer">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Purpose of transfer</label>
+                                <input type="text" class="form-control" placeholder="Purpose of transfer">
+                            </div>
+
+                            <button type="button" class="btn btn-dark" onclick="sendMoney()">Send money</button>
+
+                            <div id="transfer-successfull"></div>
+
+                        </form>
+                    </div>
+
+                    <!-- TRANSFER IN -->
+                    <div class="tab-pane fade" id="transfer-in" role="tabpanel">
+                        <h2 class="display-4">Transfer In</h2>
+
+                        <div class="mb-3">
+                            <label for="amount-in" class="form-label">Amount to transfer</label>
+                            <input type="number" class="form-control" id="amount-in" placeholder="Amount to transfer">
+                        </div>
+
+                        <button type="button" class="btn btn-dark" onclick="deposit()">Deposit</button>
+
+                        <div id="deposit-successfull"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://kit.fontawesome.com/b957a6364d.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
